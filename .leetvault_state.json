@@ -1,9 +1,9 @@
 {
   "stats": {
-    "total": 68,
-    "easy": 27,
-    "medium": 30,
-    "hard": 11,
+    "total": 75,
+    "easy": 28,
+    "medium": 33,
+    "hard": 14,
     "languages": [
       "Bash",
       "C",
@@ -31,9 +31,642 @@
       "TypeScript",
       "pythondata"
     ],
-    "lastSync": "02 Oct 2026"
+    "lastSync": "18 Dec 2026"
   },
   "problems": [
+    {
+      "title": "Zigzag Conversion",
+      "slug": "zigzag-conversion",
+      "qid": "6",
+      "files": [
+        {
+          "filename": "solution.cpp",
+          "language": "cpp",
+          "code": "class Solution {\npublic:\n    string convert(string s, int k) {\n      int length  =  s.length() ;\n     string ans = \"\" ; \n     bool is = true ; \n     int curr_row = 0 ; \n     int curr_idx = 0 ; \n     int x = (k-1)+(k-2) ;\n     int y  = x ; \n\n     if (k == 1 || s.length()<=k)  return s ; \n\n\n     for (int i = 0 ; i < s.length() ; i ++ )   {    \n        ans += s[curr_idx] ; \n\n        if (curr_row > 0 && curr_row < k-1){\n            if (is){\n                curr_idx += y - 2 * curr_row + 1 ; \n            }\n            else {\n                curr_idx += 2*curr_row ; \n            }\n\n            is = !is ; \n        }\n\n        else {\n            curr_idx += (y+1) ;\n        }\n\n        if (curr_idx > length -1){\n            curr_row++ ; \n            curr_idx = curr_row ; \n            is = true ; \n        }\n     }\n        return ans; \n    }\n};",
+          "runtime": "0 ms",
+          "memory": "11.2 MB",
+          "status": "Accepted",
+          "timestamp": 1783585502,
+          "note": "",
+          "id": 2061472545
+        }
+      ],
+      "questionId": "6",
+      "difficulty": "Medium",
+      "paidOnly": false,
+      "tags": [
+        {
+          "name": "String",
+          "slug": "string"
+        }
+      ],
+      "likes": 9537,
+      "dislikes": 16025,
+      "acceptanceRate": "55.0%",
+      "content": "<p>The string <code>&quot;PAYPALISHIRING&quot;</code> is written in a zigzag pattern on a given number of rows like this: (you may want to display this pattern in a fixed font for better legibility)</p>\n\n<pre>\nP   A   H   N\nA P L S I I G\nY   I   R\n</pre>\n\n<p>And then read line by line: <code>&quot;PAHNAPLSIIGYIR&quot;</code></p>\n\n<p>Write the code that will take a string and make this conversion given a number of rows:</p>\n\n<pre>\nstring convert(string s, int numRows);\n</pre>\n\n<p>&nbsp;</p>\n<p><strong class=\"example\">Example 1:</strong></p>\n\n<pre>\n<strong>Input:</strong> s = &quot;PAYPALISHIRING&quot;, numRows = 3\n<strong>Output:</strong> &quot;PAHNAPLSIIGYIR&quot;\n</pre>\n\n<p><strong class=\"example\">Example 2:</strong></p>\n\n<pre>\n<strong>Input:</strong> s = &quot;PAYPALISHIRING&quot;, numRows = 4\n<strong>Output:</strong> &quot;PINALSIGYAHRPI&quot;\n<strong>Explanation:</strong>\nP     I    N\nA   L S  I G\nY A   H R\nP     I\n</pre>\n\n<p><strong class=\"example\">Example 3:</strong></p>\n\n<pre>\n<strong>Input:</strong> s = &quot;A&quot;, numRows = 1\n<strong>Output:</strong> &quot;A&quot;\n</pre>\n\n<p>&nbsp;</p>\n<p><strong>Constraints:</strong></p>\n\n<ul>\n\t<li><code>1 &lt;= s.length &lt;= 1000</code></li>\n\t<li><code>s</code> consists of English letters (lower-case and upper-case), <code>&#39;,&#39;</code> and <code>&#39;.&#39;</code>.</li>\n\t<li><code>1 &lt;= numRows &lt;= 1000</code></li>\n</ul>\n",
+      "hints": [],
+      "similarQuestions": [],
+      "url": "https://leetcode.com/problems/zigzag-conversion/"
+    },
+    {
+      "title": "Contains Duplicate III",
+      "slug": "contains-duplicate-iii",
+      "qid": "220",
+      "files": [
+        {
+          "filename": "solution.cpp",
+          "language": "cpp",
+          "code": "class Solution {\npublic:\n    bool containsNearbyAlmostDuplicate(vector<int>& nums, int indexDiff, int valueDiff) {\n        for( int i = 0;i<nums.size();i++){\n            for( int j = 0;j<nums.size();j++){\n               if( i != j && abs(i - j) <= indexDiff && abs(nums[i] - nums[j]) <= valueDiff ){\n                return true;\n               }\n            }\n        }\n        return false;\n    }\n};",
+          "runtime": "N/A",
+          "memory": "N/A",
+          "status": "Time Limit Exceeded",
+          "timestamp": 1791809423,
+          "note": "",
+          "id": 2170185395
+        }
+      ],
+      "questionId": "220",
+      "difficulty": "Hard",
+      "paidOnly": false,
+      "tags": [
+        {
+          "name": "Array",
+          "slug": "array"
+        },
+        {
+          "name": "Sliding Window",
+          "slug": "sliding-window"
+        },
+        {
+          "name": "Sorting",
+          "slug": "sorting"
+        },
+        {
+          "name": "Bucket Sort",
+          "slug": "bucket-sort"
+        },
+        {
+          "name": "Ordered Set",
+          "slug": "ordered-set"
+        }
+      ],
+      "likes": 1343,
+      "dislikes": 156,
+      "acceptanceRate": "25.1%",
+      "content": "<p>You are given an integer array <code>nums</code> and two integers <code>indexDiff</code> and <code>valueDiff</code>.</p>\n\n<p>Find a pair of indices <code>(i, j)</code> such that:</p>\n\n<ul>\n\t<li><code>i != j</code>,</li>\n\t<li><code>abs(i - j) &lt;= indexDiff</code>.</li>\n\t<li><code>abs(nums[i] - nums[j]) &lt;= valueDiff</code>, and</li>\n</ul>\n\n<p>Return <code>true</code><em> if such pair exists or </em><code>false</code><em> otherwise</em>.</p>\n\n<p>&nbsp;</p>\n<p><strong class=\"example\">Example 1:</strong></p>\n\n<pre>\n<strong>Input:</strong> nums = [1,2,3,1], indexDiff = 3, valueDiff = 0\n<strong>Output:</strong> true\n<strong>Explanation:</strong> We can choose (i, j) = (0, 3).\nWe satisfy the three conditions:\ni != j --&gt; 0 != 3\nabs(i - j) &lt;= indexDiff --&gt; abs(0 - 3) &lt;= 3\nabs(nums[i] - nums[j]) &lt;= valueDiff --&gt; abs(1 - 1) &lt;= 0\n</pre>\n\n<p><strong class=\"example\">Example 2:</strong></p>\n\n<pre>\n<strong>Input:</strong> nums = [1,5,9,1,5,9], indexDiff = 2, valueDiff = 3\n<strong>Output:</strong> false\n<strong>Explanation:</strong> After trying all the possible pairs (i, j), we cannot satisfy the three conditions, so we return false.\n</pre>\n\n<p>&nbsp;</p>\n<p><strong>Constraints:</strong></p>\n\n<ul>\n\t<li><code>2 &lt;= nums.length &lt;= 10<sup>5</sup></code></li>\n\t<li><code>-10<sup>9</sup> &lt;= nums[i] &lt;= 10<sup>9</sup></code></li>\n\t<li><code>1 &lt;= indexDiff &lt;= nums.length</code></li>\n\t<li><code>0 &lt;= valueDiff &lt;= 10<sup>9</sup></code></li>\n</ul>\n",
+      "hints": [
+        "Time complexity O(n logk)  - This will give an indication that sorting is involved for k elements.",
+        "Use already existing state to evaluate next state  -  Like, a set of k sorted numbers are only needed to be tracked. When we are processing the next number in array, then we can utilize the existing sorted state and it is not necessary to sort next overlapping set of k numbers again."
+      ],
+      "similarQuestions": [
+        {
+          "title": "Contains Duplicate",
+          "titleSlug": "contains-duplicate",
+          "difficulty": "Easy"
+        },
+        {
+          "title": "Contains Duplicate II",
+          "titleSlug": "contains-duplicate-ii",
+          "difficulty": "Easy"
+        }
+      ],
+      "url": "https://leetcode.com/problems/contains-duplicate-iii/"
+    },
+    {
+      "title": "Sort Characters By Frequency",
+      "slug": "sort-characters-by-frequency",
+      "qid": "451",
+      "files": [
+        {
+          "filename": "solution.cpp",
+          "language": "cpp",
+          "code": "\nclass Solution {\npublic:\n    string frequencySort(string s) {\n        map<char, int> frq;\n        \n        for (auto ch : s) {\n            frq[ch]++;\n        }\n\n        vector<pair<char, int>> v(frq.begin(), frq.end());\n\n        sort(v.begin(), v.end(), [](auto a, auto b) {\n            return a.second > b.second;\n        });\n\n        string str;\n\n        for (auto ch : v) {\n            char c = ch.first;\n            int f = ch.second;\n\n            while (f > 0) {\n                str += c;\n                f--;\n            }\n        }\n\n        return str;\n    }\n};\n",
+          "runtime": "1 ms",
+          "memory": "10.9 MB",
+          "status": "Accepted",
+          "timestamp": 1791808384,
+          "note": "",
+          "id": 2170172994
+        }
+      ],
+      "questionId": "451",
+      "difficulty": "Medium",
+      "paidOnly": false,
+      "tags": [
+        {
+          "name": "Hash Table",
+          "slug": "hash-table"
+        },
+        {
+          "name": "String",
+          "slug": "string"
+        },
+        {
+          "name": "Sorting",
+          "slug": "sorting"
+        },
+        {
+          "name": "Heap (Priority Queue)",
+          "slug": "heap-priority-queue"
+        },
+        {
+          "name": "Bucket Sort",
+          "slug": "bucket-sort"
+        },
+        {
+          "name": "Counting",
+          "slug": "counting"
+        }
+      ],
+      "likes": 9412,
+      "dislikes": 339,
+      "acceptanceRate": "75.8%",
+      "content": "<p>Given a string <code>s</code>, sort it in <strong>decreasing order</strong> based on the <strong>frequency</strong> of the characters. The <strong>frequency</strong> of a character is the number of times it appears in the string.</p>\n\n<p>Return <em>the sorted string</em>. If there are multiple answers, return <em>any of them</em>.</p>\n\n<p>&nbsp;</p>\n<p><strong class=\"example\">Example 1:</strong></p>\n\n<pre>\n<strong>Input:</strong> s = &quot;tree&quot;\n<strong>Output:</strong> &quot;eert&quot;\n<strong>Explanation:</strong> &#39;e&#39; appears twice while &#39;r&#39; and &#39;t&#39; both appear once.\nSo &#39;e&#39; must appear before both &#39;r&#39; and &#39;t&#39;. Therefore &quot;eetr&quot; is also a valid answer.\n</pre>\n\n<p><strong class=\"example\">Example 2:</strong></p>\n\n<pre>\n<strong>Input:</strong> s = &quot;cccaaa&quot;\n<strong>Output:</strong> &quot;aaaccc&quot;\n<strong>Explanation:</strong> Both &#39;c&#39; and &#39;a&#39; appear three times, so both &quot;cccaaa&quot; and &quot;aaaccc&quot; are valid answers.\nNote that &quot;cacaca&quot; is incorrect, as the same characters must be together.\n</pre>\n\n<p><strong class=\"example\">Example 3:</strong></p>\n\n<pre>\n<strong>Input:</strong> s = &quot;Aabb&quot;\n<strong>Output:</strong> &quot;bbAa&quot;\n<strong>Explanation:</strong> &quot;bbaA&quot; is also a valid answer, but &quot;Aabb&quot; is incorrect.\nNote that &#39;A&#39; and &#39;a&#39; are treated as two different characters.\n</pre>\n\n<p>&nbsp;</p>\n<p><strong>Constraints:</strong></p>\n\n<ul>\n\t<li><code>1 &lt;= s.length &lt;= 5 * 10<sup>5</sup></code></li>\n\t<li><code>s</code> consists of uppercase and lowercase English letters and digits.</li>\n</ul>\n",
+      "hints": [],
+      "similarQuestions": [
+        {
+          "title": "Top K Frequent Elements",
+          "titleSlug": "top-k-frequent-elements",
+          "difficulty": "Medium"
+        },
+        {
+          "title": "First Unique Character in a String",
+          "titleSlug": "first-unique-character-in-a-string",
+          "difficulty": "Easy"
+        },
+        {
+          "title": "Sort Array by Increasing Frequency",
+          "titleSlug": "sort-array-by-increasing-frequency",
+          "difficulty": "Easy"
+        },
+        {
+          "title": "Percentage of Letter in String",
+          "titleSlug": "percentage-of-letter-in-string",
+          "difficulty": "Easy"
+        },
+        {
+          "title": "Maximum Number of Pairs in Array",
+          "titleSlug": "maximum-number-of-pairs-in-array",
+          "difficulty": "Easy"
+        },
+        {
+          "title": "Node With Highest Edge Score",
+          "titleSlug": "node-with-highest-edge-score",
+          "difficulty": "Medium"
+        },
+        {
+          "title": "Most Frequent Even Element",
+          "titleSlug": "most-frequent-even-element",
+          "difficulty": "Easy"
+        },
+        {
+          "title": "Count Pairs Of Similar Strings",
+          "titleSlug": "count-pairs-of-similar-strings",
+          "difficulty": "Easy"
+        }
+      ],
+      "url": "https://leetcode.com/problems/sort-characters-by-frequency/"
+    },
+    {
+      "title": "Minimum Sum of Squared Difference",
+      "slug": "minimum-sum-of-squared-difference",
+      "qid": "2418",
+      "files": [
+        {
+          "filename": "solution.cpp",
+          "language": "cpp",
+          "code": "class Solution {\npublic:\n    long long minSumSquareDiff(vector<int>& nums1, vector<int>& nums2, int k1, int k2) {\n        priority_queue<int> mh;\n        for( int i =0;i<nums1.size();i++){\n            int d = abs(nums1[i]-nums2[i]);\n            mh.push(d);\n        }\n    long long k = k1+k2;\n        while(k){\n            k--;\n            int t = mh.top();\n            if(t){\n                t--;\n            }\n            mh.pop();\n            mh.push(t);\n        }\n        long long int sum = 0;\n        while(!mh.empty()){\n            long long t = mh.top();\n            sum+= t*t;\n            mh.pop();\n        }\n        return sum;\n    }\n};",
+          "runtime": "N/A",
+          "memory": "N/A",
+          "status": "Time Limit Exceeded",
+          "timestamp": 1791660324,
+          "note": "",
+          "id": 2168591740
+        }
+      ],
+      "questionId": "2418",
+      "difficulty": "Medium",
+      "paidOnly": false,
+      "tags": [
+        {
+          "name": "Array",
+          "slug": "array"
+        },
+        {
+          "name": "Binary Search",
+          "slug": "binary-search"
+        },
+        {
+          "name": "Greedy",
+          "slug": "greedy"
+        },
+        {
+          "name": "Sorting",
+          "slug": "sorting"
+        },
+        {
+          "name": "Heap (Priority Queue)",
+          "slug": "heap-priority-queue"
+        }
+      ],
+      "likes": 678,
+      "dislikes": 52,
+      "acceptanceRate": "27.0%",
+      "content": "<p>You are given two positive <strong>0-indexed</strong> integer arrays <code>nums1</code> and <code>nums2</code>, both of length <code>n</code>.</p>\n\n<p>The <strong>sum of squared difference</strong> of arrays <code>nums1</code> and <code>nums2</code> is defined as the <strong>sum</strong> of <code>(nums1[i] - nums2[i])<sup>2</sup></code> for each <code>0 &lt;= i &lt; n</code>.</p>\n\n<p>You are also given two positive integers <code>k1</code> and <code>k2</code>. You can modify any of the elements of <code>nums1</code> by <code>+1</code> or <code>-1</code> at most <code>k1</code> times. Similarly, you can modify any of the elements of <code>nums2</code> by <code>+1</code> or <code>-1</code> at most <code>k2</code> times.</p>\n\n<p>Return <em>the minimum <strong>sum of squared difference</strong> after modifying array </em><code>nums1</code><em> at most </em><code>k1</code><em> times and modifying array </em><code>nums2</code><em> at most </em><code>k2</code><em> times</em>.</p>\n\n<p><strong>Note</strong>: You are allowed to modify the array elements to become <strong>negative</strong> integers.</p>\n\n<p>&nbsp;</p>\n<p><strong class=\"example\">Example 1:</strong></p>\n\n<pre>\n<strong>Input:</strong> nums1 = [1,2,3,4], nums2 = [2,10,20,19], k1 = 0, k2 = 0\n<strong>Output:</strong> 579\n<strong>Explanation:</strong> The elements in nums1 and nums2 cannot be modified because k1 = 0 and k2 = 0. \nThe sum of square difference will be: (1 - 2)<sup>2 </sup>+ (2 - 10)<sup>2 </sup>+ (3 - 20)<sup>2 </sup>+ (4 - 19)<sup>2</sup>&nbsp;= 579.\n</pre>\n\n<p><strong class=\"example\">Example 2:</strong></p>\n\n<pre>\n<strong>Input:</strong> nums1 = [1,4,10,12], nums2 = [5,8,6,9], k1 = 1, k2 = 1\n<strong>Output:</strong> 43\n<strong>Explanation:</strong> One way to obtain the minimum sum of square difference is: \n- Increase nums1[0] once.\n- Increase nums2[2] once.\nThe minimum of the sum of square difference will be: \n(2 - 5)<sup>2 </sup>+ (4 - 8)<sup>2 </sup>+ (10 - 7)<sup>2 </sup>+ (12 - 9)<sup>2</sup>&nbsp;= 43.\nNote that, there are other ways to obtain the minimum of the sum of square difference, but there is no way to obtain a sum smaller than 43.</pre>\n\n<p>&nbsp;</p>\n<p><strong>Constraints:</strong></p>\n\n<ul>\n\t<li><code>n == nums1.length == nums2.length</code></li>\n\t<li><code>1 &lt;= n &lt;= 10<sup>5</sup></code></li>\n\t<li><code>0 &lt;= nums1[i], nums2[i] &lt;= 10<sup>5</sup></code></li>\n\t<li><code>0 &lt;= k1, k2 &lt;= 10<sup>9</sup></code></li>\n</ul>\n",
+      "hints": [
+        "There is no difference between the purpose of k1 and k2. Adding +1 to one element in nums1 is same as performing -1 to one element in nums2, and vice versa.",
+        "Reduce the sum of squared difference greedily. One operation of k should use the index that has the current maximum difference.",
+        "Binary search the maximum difference for the final result."
+      ],
+      "similarQuestions": [
+        {
+          "title": "Minimum Absolute Sum Difference",
+          "titleSlug": "minimum-absolute-sum-difference",
+          "difficulty": "Medium"
+        },
+        {
+          "title": "Partition Array Into Two Arrays to Minimize Sum Difference",
+          "titleSlug": "partition-array-into-two-arrays-to-minimize-sum-difference",
+          "difficulty": "Hard"
+        }
+      ],
+      "url": "https://leetcode.com/problems/minimum-sum-of-squared-difference/"
+    },
+    {
+      "title": "Perfect Rectangle",
+      "slug": "perfect-rectangle",
+      "qid": "391",
+      "files": [
+        {
+          "filename": "solution.cpp",
+          "language": "cpp",
+          "code": "class Solution {\npublic:\n    bool isRectangleCover(vector<vector<int>>& rectangles) {\n        map<pair<int,int>,int>m;\n        for( auto P : rectangles){\n            m[{P[0],P[1]}]++;\n            m[{P[2],P[3]}]++;\n            m[{P[0],P[3]}]--;\n            m[{P[2],P[1]}]--;\n        }\n        int sum = 0;\n        for( auto it : m){\n            sum += abs(it.second);\n        }\n        return sum == 4;\n    }\n};",
+          "runtime": "52 ms",
+          "memory": "38.3 MB",
+          "status": "Accepted",
+          "timestamp": 1791411240,
+          "note": "",
+          "id": 2165774033
+        }
+      ],
+      "questionId": "391",
+      "difficulty": "Hard",
+      "paidOnly": false,
+      "tags": [
+        {
+          "name": "Array",
+          "slug": "array"
+        },
+        {
+          "name": "Hash Table",
+          "slug": "hash-table"
+        },
+        {
+          "name": "Math",
+          "slug": "math"
+        },
+        {
+          "name": "Geometry",
+          "slug": "geometry"
+        },
+        {
+          "name": "Sweep Line",
+          "slug": "sweep-line"
+        }
+      ],
+      "likes": 969,
+      "dislikes": 120,
+      "acceptanceRate": "39.1%",
+      "content": "<p>Given an array <code>rectangles</code> where <code>rectangles[i] = [x<sub>i</sub>, y<sub>i</sub>, a<sub>i</sub>, b<sub>i</sub>]</code> represents an axis-aligned rectangle. The bottom-left point of the rectangle is <code>(x<sub>i</sub>, y<sub>i</sub>)</code> and the top-right point of it is <code>(a<sub>i</sub>, b<sub>i</sub>)</code>.</p>\n\n<p>Return <code>true</code> <em>if all the rectangles together form an exact cover of a rectangular region</em>.</p>\n\n<p>&nbsp;</p>\n<p><strong class=\"example\">Example 1:</strong></p>\n<img alt=\"\" src=\"https://assets.leetcode.com/uploads/2021/03/27/perectrec1-plane.jpg\" style=\"width: 300px; height: 294px;\" />\n<pre>\n<strong>Input:</strong> rectangles = [[1,1,3,3],[3,1,4,2],[3,2,4,4],[1,3,2,4],[2,3,3,4]]\n<strong>Output:</strong> true\n<strong>Explanation:</strong> All 5 rectangles together form an exact cover of a rectangular region.\n</pre>\n\n<p><strong class=\"example\">Example 2:</strong></p>\n<img alt=\"\" src=\"https://assets.leetcode.com/uploads/2021/03/27/perfectrec2-plane.jpg\" style=\"width: 300px; height: 294px;\" />\n<pre>\n<strong>Input:</strong> rectangles = [[1,1,2,3],[1,3,2,4],[3,1,4,2],[3,2,4,4]]\n<strong>Output:</strong> false\n<strong>Explanation:</strong> Because there is a gap between the two rectangular regions.\n</pre>\n\n<p><strong class=\"example\">Example 3:</strong></p>\n<img alt=\"\" src=\"https://assets.leetcode.com/uploads/2021/03/27/perfecrrec4-plane.jpg\" style=\"width: 300px; height: 294px;\" />\n<pre>\n<strong>Input:</strong> rectangles = [[1,1,3,3],[3,1,4,2],[1,3,2,4],[2,2,4,4]]\n<strong>Output:</strong> false\n<strong>Explanation:</strong> Because two of the rectangles overlap with each other.\n</pre>\n\n<p>&nbsp;</p>\n<p><strong>Constraints:</strong></p>\n\n<ul>\n\t<li><code>1 &lt;= rectangles.length &lt;= 2 * 10<sup>4</sup></code></li>\n\t<li><code>rectangles[i].length == 4</code></li>\n\t<li><code>-10<sup>5</sup> &lt;= x<sub>i</sub> &lt; a<sub>i</sub> &lt;= 10<sup>5</sup></code></li>\n\t<li><code>-10<sup>5</sup> &lt;= y<sub>i</sub> &lt; b<sub>i</sub> &lt;= 10<sup>5</sup></code></li>\n</ul>\n",
+      "hints": [],
+      "similarQuestions": [],
+      "url": "https://leetcode.com/problems/perfect-rectangle/"
+    },
+    {
+      "title": "Count Array Pairs Divisible by K",
+      "slug": "count-array-pairs-divisible-by-k",
+      "qid": "2301",
+      "files": [
+        {
+          "filename": "solution.cpp",
+          "language": "cpp",
+          "code": "class Solution {\npublic:\n    long long countPairs(vector<int>& nums, int k) {\n        int cnt=0;\n        int n=nums.size();\n\n        for(int i=0; i<n; i++){\n            for(int j=i+1; j<n; j++){\n                if((nums[i]*nums[j]) % k == 0){\n                    cnt++;\n                }\n            }\n        }\n        return cnt;\n    }\n};",
+          "runtime": "N/A",
+          "memory": "N/A",
+          "status": "Runtime Error",
+          "timestamp": 1791407105,
+          "note": "",
+          "id": 2165750379
+        }
+      ],
+      "questionId": "2301",
+      "difficulty": "Hard",
+      "paidOnly": false,
+      "tags": [
+        {
+          "name": "Array",
+          "slug": "array"
+        },
+        {
+          "name": "Hash Table",
+          "slug": "hash-table"
+        },
+        {
+          "name": "Math",
+          "slug": "math"
+        },
+        {
+          "name": "Counting",
+          "slug": "counting"
+        },
+        {
+          "name": "Number Theory",
+          "slug": "number-theory"
+        },
+        {
+          "name": "Euclidean Algorithm",
+          "slug": "euclidean-algorithm"
+        },
+        {
+          "name": "Greatest Common Divisor",
+          "slug": "greatest-common-divisor"
+        }
+      ],
+      "likes": 937,
+      "dislikes": 39,
+      "acceptanceRate": "31.1%",
+      "content": "<p>Given a <strong>0-indexed</strong> integer array <code>nums</code> of length <code>n</code> and an integer <code>k</code>, return <em>the <strong>number of pairs</strong></em> <code>(i, j)</code> <em>such that:</em></p>\n\n<ul>\n\t<li><code>0 &lt;= i &lt; j &lt;= n - 1</code> <em>and</em></li>\n\t<li><code>nums[i] * nums[j]</code> <em>is divisible by</em> <code>k</code>.</li>\n</ul>\n\n<p>&nbsp;</p>\n<p><strong class=\"example\">Example 1:</strong></p>\n\n<pre>\n<strong>Input:</strong> nums = [1,2,3,4,5], k = 2\n<strong>Output:</strong> 7\n<strong>Explanation:</strong> \nThe 7 pairs of indices whose corresponding products are divisible by 2 are\n(0, 1), (0, 3), (1, 2), (1, 3), (1, 4), (2, 3), and (3, 4).\nTheir products are 2, 4, 6, 8, 10, 12, and 20 respectively.\nOther pairs such as (0, 2) and (2, 4) have products 3 and 15 respectively, which are not divisible by 2.    \n</pre>\n\n<p><strong class=\"example\">Example 2:</strong></p>\n\n<pre>\n<strong>Input:</strong> nums = [1,2,3,4], k = 5\n<strong>Output:</strong> 0\n<strong>Explanation:</strong> There does not exist any pair of indices whose corresponding product is divisible by 5.\n</pre>\n\n<p>&nbsp;</p>\n<p><strong>Constraints:</strong></p>\n\n<ul>\n\t<li><code>1 &lt;= nums.length &lt;= 10<sup>5</sup></code></li>\n\t<li><code>1 &lt;= nums[i], k &lt;= 10<sup>5</sup></code></li>\n</ul>\n",
+      "hints": [
+        "For any element in the array, what is the smallest number it should be multiplied with such that the product is divisible by k?",
+        "The smallest number which should be multiplied with nums[i] so that the product is divisible by k is k / gcd(k, nums[i]). Now think about how you can store and update the count of such numbers present in the array efficiently."
+      ],
+      "similarQuestions": [
+        {
+          "title": "Number of Single Divisor Triplets",
+          "titleSlug": "number-of-single-divisor-triplets",
+          "difficulty": "Medium"
+        },
+        {
+          "title": "Check If Array Pairs Are Divisible by k",
+          "titleSlug": "check-if-array-pairs-are-divisible-by-k",
+          "difficulty": "Medium"
+        },
+        {
+          "title": "Find the Number of Good Pairs II",
+          "titleSlug": "find-the-number-of-good-pairs-ii",
+          "difficulty": "Medium"
+        },
+        {
+          "title": "Find the Number of Good Pairs I",
+          "titleSlug": "find-the-number-of-good-pairs-i",
+          "difficulty": "Easy"
+        }
+      ],
+      "url": "https://leetcode.com/problems/count-array-pairs-divisible-by-k/"
+    },
+    {
+      "title": "Find if Path Exists in Graph",
+      "slug": "find-if-path-exists-in-graph",
+      "qid": "2121",
+      "files": [
+        {
+          "filename": "solution.cpp",
+          "language": "cpp",
+          "code": "class Solution {\npublic:\n    bool validPath(int n, vector<vector<int>>& edges, int source, int destination) {\n        if(source == destination) return true;\n        vector<int> father(n);\n        for(int i = 0; i < n; i++) father[i] = i;\n        int size = edges.size();\n        for(int i = 0; i < size ; i ++){\n            int u = edges[i][0], v = edges[i][1];\n            int father_u = father[u], father_v = father[v];\n            while(father_u != father[father_u]) father_u = father[father_u];\n            while(father_v != father[father_v]) father_v = father[father_v];\n            int dest = min(father_u, father_v);\n            father[father_u] = father[father_v] = dest;\n        }\n        int father_s = father[source] , father_d = father[destination];\n        while(father_s != father[father_s]) father_s = father[father_s];\n        while(father_d != father[father_d]) father_d = father[father_d];\n        return father_d == father_s;\n    }\n};",
+          "runtime": "8 ms",
+          "memory": "205.1 MB",
+          "status": "Accepted",
+          "timestamp": 1791406377,
+          "note": "",
+          "id": 2165745153
+        }
+      ],
+      "questionId": "2121",
+      "difficulty": "Easy",
+      "paidOnly": false,
+      "tags": [
+        {
+          "name": "Depth-First Search",
+          "slug": "depth-first-search"
+        },
+        {
+          "name": "Breadth-First Search",
+          "slug": "breadth-first-search"
+        },
+        {
+          "name": "Union-Find",
+          "slug": "union-find"
+        },
+        {
+          "name": "Graph Theory",
+          "slug": "graph"
+        }
+      ],
+      "likes": 4422,
+      "dislikes": 258,
+      "acceptanceRate": "55.8%",
+      "content": "<p>There is a <strong>bi-directional</strong> graph with <code>n</code> vertices, where each vertex is labeled from <code>0</code> to <code>n - 1</code> (<strong>inclusive</strong>). The edges in the graph are represented as a 2D integer array <code>edges</code>, where each <code>edges[i] = [u<sub>i</sub>, v<sub>i</sub>]</code> denotes a bi-directional edge between vertex <code>u<sub>i</sub></code> and vertex <code>v<sub>i</sub></code>. Every vertex pair is connected by <strong>at most one</strong> edge, and no vertex has an edge to itself.</p>\n\n<p>You want to determine if there is a <strong>valid path</strong> that exists from vertex <code>source</code> to vertex <code>destination</code>.</p>\n\n<p>Given <code>edges</code> and the integers <code>n</code>, <code>source</code>, and <code>destination</code>, return <code>true</code><em> if there is a <strong>valid path</strong> from </em><code>source</code><em> to </em><code>destination</code><em>, or </em><code>false</code><em> otherwise</em><em>.</em></p>\n\n<p>&nbsp;</p>\n<p><strong class=\"example\">Example 1:</strong></p>\n<img alt=\"\" src=\"https://assets.leetcode.com/uploads/2021/08/14/validpath-ex1.png\" style=\"width: 141px; height: 121px;\" />\n<pre>\n<strong>Input:</strong> n = 3, edges = [[0,1],[1,2],[2,0]], source = 0, destination = 2\n<strong>Output:</strong> true\n<strong>Explanation:</strong> There are two paths from vertex 0 to vertex 2:\n- 0 &rarr; 1 &rarr; 2\n- 0 &rarr; 2\n</pre>\n\n<p><strong class=\"example\">Example 2:</strong></p>\n<img alt=\"\" src=\"https://assets.leetcode.com/uploads/2021/08/14/validpath-ex2.png\" style=\"width: 281px; height: 141px;\" />\n<pre>\n<strong>Input:</strong> n = 6, edges = [[0,1],[0,2],[3,5],[5,4],[4,3]], source = 0, destination = 5\n<strong>Output:</strong> false\n<strong>Explanation:</strong> There is no path from vertex 0 to vertex 5.\n</pre>\n\n<p>&nbsp;</p>\n<p><strong>Constraints:</strong></p>\n\n<ul>\n\t<li><code>1 &lt;= n &lt;= 2 * 10<sup>5</sup></code></li>\n\t<li><code>0 &lt;= edges.length &lt;= 2 * 10<sup>5</sup></code></li>\n\t<li><code>edges[i].length == 2</code></li>\n\t<li><code>0 &lt;= u<sub>i</sub>, v<sub>i</sub> &lt;= n - 1</code></li>\n\t<li><code>u<sub>i</sub> != v<sub>i</sub></code></li>\n\t<li><code>0 &lt;= source, destination &lt;= n - 1</code></li>\n\t<li>There are no duplicate edges.</li>\n\t<li>There are no self edges.</li>\n</ul>\n",
+      "hints": [],
+      "similarQuestions": [
+        {
+          "title": "Valid Arrangement of Pairs",
+          "titleSlug": "valid-arrangement-of-pairs",
+          "difficulty": "Hard"
+        },
+        {
+          "title": "Paths in Maze That Lead to Same Room",
+          "titleSlug": "paths-in-maze-that-lead-to-same-room",
+          "difficulty": "Medium"
+        }
+      ],
+      "url": "https://leetcode.com/problems/find-if-path-exists-in-graph/"
+    },
+    {
+      "title": "Minimum Add to Make Parentheses Valid",
+      "slug": "minimum-add-to-make-parentheses-valid",
+      "qid": "957",
+      "files": [
+        {
+          "filename": "solution.cpp",
+          "language": "cpp",
+          "code": "class Solution {\npublic:\n    int minAddToMakeValid(string s) {\n        int A =0,B = 0;\n        for( auto ch : s ){\n            if( ch == '(')\n                A++;\n            else \n                B++;\n        }\n        return abs(A-B);\n    }\n};",
+          "runtime": "N/A",
+          "memory": "N/A",
+          "status": "Wrong Answer",
+          "timestamp": 1791270953,
+          "note": "",
+          "id": 2163965169
+        }
+      ],
+      "questionId": "957",
+      "difficulty": "Medium",
+      "paidOnly": false,
+      "tags": [
+        {
+          "name": "String",
+          "slug": "string"
+        },
+        {
+          "name": "Stack",
+          "slug": "stack"
+        },
+        {
+          "name": "Greedy",
+          "slug": "greedy"
+        },
+        {
+          "name": "Bracket Sequences",
+          "slug": "bracket-sequences"
+        }
+      ],
+      "likes": 5016,
+      "dislikes": 251,
+      "acceptanceRate": "74.3%",
+      "content": "<p>A parentheses string is valid if and only if:</p>\n\n<ul>\n\t<li>It is the empty string,</li>\n\t<li>It can be written as <code>AB</code> (<code>A</code> concatenated with <code>B</code>), where <code>A</code> and <code>B</code> are valid strings, or</li>\n\t<li>It can be written as <code>(A)</code>, where <code>A</code> is a valid string.</li>\n</ul>\n\n<p>You are given a parentheses string <code>s</code>. In one move, you can insert a parenthesis at any position of the string.</p>\n\n<ul>\n\t<li>For example, if <code>s = &quot;()))&quot;</code>, you can insert an opening parenthesis to be <code>&quot;(<strong>(</strong>)))&quot;</code> or a closing parenthesis to be <code>&quot;())<strong>)</strong>)&quot;</code>.</li>\n</ul>\n\n<p>Return <em>the minimum number of moves required to make </em><code>s</code><em> valid</em>.</p>\n\n<p>&nbsp;</p>\n<p><strong class=\"example\">Example 1:</strong></p>\n\n<pre>\n<strong>Input:</strong> s = &quot;())&quot;\n<strong>Output:</strong> 1\n</pre>\n\n<p><strong class=\"example\">Example 2:</strong></p>\n\n<pre>\n<strong>Input:</strong> s = &quot;(((&quot;\n<strong>Output:</strong> 3\n</pre>\n\n<p>&nbsp;</p>\n<p><strong>Constraints:</strong></p>\n\n<ul>\n\t<li><code>1 &lt;= s.length &lt;= 1000</code></li>\n\t<li><code>s[i]</code> is either <code>&#39;(&#39;</code> or <code>&#39;)&#39;</code>.</li>\n</ul>\n",
+      "hints": [],
+      "similarQuestions": [
+        {
+          "title": "Minimum Number of Swaps to Make the String Balanced",
+          "titleSlug": "minimum-number-of-swaps-to-make-the-string-balanced",
+          "difficulty": "Medium"
+        }
+      ],
+      "url": "https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/"
+    },
+    {
+      "title": "Valid Parentheses",
+      "slug": "valid-parentheses",
+      "qid": "20",
+      "files": [
+        {
+          "filename": "solution.cpp",
+          "language": "cpp",
+          "code": "class Solution {\npublic:\n    bool isValid(string s) {\n        if (s.length() % 2 != 0) return false;\n\n        vector<char> stack(s.length());\n        int head = 0;\n\n        for (char c : s) {\n            if (c == '(') {\n                stack[head++] = ')';\n            } else if (c == '{') {\n                stack[head++] = '}';\n            } else if (c == '[') {\n                stack[head++] = ']';\n            } else {\n                if (head == 0 || stack[--head] != c) {\n                    return false;\n                }\n            }\n        }\n\n        return head == 0;\n    }\n};",
+          "runtime": "0 ms",
+          "memory": "8.5 MB",
+          "status": "Accepted",
+          "timestamp": 1790880852,
+          "note": "",
+          "id": 2159547727
+        }
+      ],
+      "questionId": "20",
+      "difficulty": "Easy",
+      "paidOnly": false,
+      "tags": [
+        {
+          "name": "String",
+          "slug": "string"
+        },
+        {
+          "name": "Stack",
+          "slug": "stack"
+        },
+        {
+          "name": "Bracket Sequences",
+          "slug": "bracket-sequences"
+        }
+      ],
+      "likes": 28424,
+      "dislikes": 2026,
+      "acceptanceRate": "44.8%",
+      "content": "<p>Given a string <code>s</code> containing just the characters <code>&#39;(&#39;</code>, <code>&#39;)&#39;</code>, <code>&#39;{&#39;</code>, <code>&#39;}&#39;</code>, <code>&#39;[&#39;</code> and <code>&#39;]&#39;</code>, determine if the input string is valid.</p>\n\n<p>An input string is valid if:</p>\n\n<ol>\n\t<li>Open brackets must be closed by the same type of brackets.</li>\n\t<li>Open brackets must be closed in the correct order.</li>\n\t<li>Every close bracket has a corresponding open bracket of the same type.</li>\n</ol>\n\n<p>&nbsp;</p>\n<p><strong class=\"example\">Example 1:</strong></p>\n\n<div class=\"example-block\">\n<p><strong>Input:</strong> <span class=\"example-io\">s = &quot;()&quot;</span></p>\n\n<p><strong>Output:</strong> <span class=\"example-io\">true</span></p>\n</div>\n\n<p><strong class=\"example\">Example 2:</strong></p>\n\n<div class=\"example-block\">\n<p><strong>Input:</strong> <span class=\"example-io\">s = &quot;()[]{}&quot;</span></p>\n\n<p><strong>Output:</strong> <span class=\"example-io\">true</span></p>\n</div>\n\n<p><strong class=\"example\">Example 3:</strong></p>\n\n<div class=\"example-block\">\n<p><strong>Input:</strong> <span class=\"example-io\">s = &quot;(]&quot;</span></p>\n\n<p><strong>Output:</strong> <span class=\"example-io\">false</span></p>\n</div>\n\n<p><strong class=\"example\">Example 4:</strong></p>\n\n<div class=\"example-block\">\n<p><strong>Input:</strong> <span class=\"example-io\">s = &quot;([])&quot;</span></p>\n\n<p><strong>Output:</strong> <span class=\"example-io\">true</span></p>\n</div>\n\n<p><strong class=\"example\">Example 5:</strong></p>\n\n<div class=\"example-block\">\n<p><strong>Input:</strong> <span class=\"example-io\">s = &quot;([)]&quot;</span></p>\n\n<p><strong>Output:</strong> <span class=\"example-io\">false</span></p>\n</div>\n\n<p>&nbsp;</p>\n<p><strong>Constraints:</strong></p>\n\n<ul>\n\t<li><code>1 &lt;= s.length &lt;= 10<sup>4</sup></code></li>\n\t<li><code>s</code> consists of parentheses only <code>&#39;()[]{}&#39;</code>.</li>\n</ul>\n",
+      "hints": [
+        "Use a stack of characters.",
+        "When you encounter an opening bracket, push it to the top of the stack.",
+        "When you encounter a closing bracket, check if the top of the stack was the opening for it. If yes, pop it from the stack. Otherwise, return false."
+      ],
+      "similarQuestions": [
+        {
+          "title": "Generate Parentheses",
+          "titleSlug": "generate-parentheses",
+          "difficulty": "Medium"
+        },
+        {
+          "title": "Longest Valid Parentheses",
+          "titleSlug": "longest-valid-parentheses",
+          "difficulty": "Hard"
+        },
+        {
+          "title": "Remove Invalid Parentheses",
+          "titleSlug": "remove-invalid-parentheses",
+          "difficulty": "Hard"
+        },
+        {
+          "title": "Check If Word Is Valid After Substitutions",
+          "titleSlug": "check-if-word-is-valid-after-substitutions",
+          "difficulty": "Medium"
+        },
+        {
+          "title": "Check if a Parentheses String Can Be Valid",
+          "titleSlug": "check-if-a-parentheses-string-can-be-valid",
+          "difficulty": "Medium"
+        },
+        {
+          "title": "Move Pieces to Obtain a String",
+          "titleSlug": "move-pieces-to-obtain-a-string",
+          "difficulty": "Medium"
+        }
+      ],
+      "url": "https://leetcode.com/problems/valid-parentheses/"
+    },
+    {
+      "title": "Find X Value of Array II",
+      "slug": "find-x-value-of-array-ii",
+      "qid": "3840",
+      "files": [
+        {
+          "filename": "solution.cpp",
+          "language": "cpp",
+          "code": "class SegmentTree {\nprivate:\n    static const int MAXK = 6;\n    int k;\n    int n;\n    vector<array<int, MAXK>> tree; \n\n    void makeLeaf(int o, int value) {\n        tree[o].fill(0);\n        int r = value % k;\n        tree[o][r] = 1;\n        tree[o][k] = r;  \n    }\n\n    void mergePre(const array<int, MAXK>& left, const array<int, MAXK>& right, array<int, MAXK>& result) {\n        result.fill(0);\n        \n        int mulL = left[k];\n        int mulR = right[k];\n        result[k] = (mulL * mulR) % k;\n\n        for (int x = 0; x < k; x++) {\n            result[x] = left[x];\n        }\n        \n        for (int x = 0; x < k; x++) {\n            result[(mulL * x) % k] += right[x];\n        }\n    }\n\n    void maintain(int o) {\n        mergePre(tree[o * 2], tree[o * 2 + 1], tree[o]);\n    }\n\n    void build(const vector<int>& nums, int o, int l, int r) {\n        if (l == r) {\n            makeLeaf(o, nums[l]);\n            return;\n        }\n        int m = (l + r) / 2;\n        build(nums, o * 2, l, m);\n        build(nums, o * 2 + 1, m + 1, r);\n        maintain(o);\n    }\n\npublic:\n    SegmentTree(const vector<int>& nums, int k) : k(k), n(nums.size()) {\n        int size = 2 << (int)ceil(log2(n));\n        tree.resize(size);\n        build(nums, 1, 0, n - 1);\n    }\n\n    void update(int o, int l, int r, int index, int value) {\n        if (l == r) {\n            makeLeaf(o, value);\n            return;\n        }\n        int m = (l + r) / 2;\n        if (index <= m) update(o * 2, l, m, index, value);\n        else update(o * 2 + 1, m + 1, r, index, value);\n        maintain(o);\n    }\n\n    array<int, MAXK> query(int o, int l, int r, int L, int R) {\n        if (L <= l && r <= R) {\n            return tree[o];\n        }\n        int m = (l + r) / 2;\n        if (R <= m) {\n            return query(o * 2, l, m, L, R);\n        }\n        if (L > m) {\n            return query(o * 2 + 1, m + 1, r, L, R);\n        }\n        array<int, MAXK> left = query(o * 2, l, m, L, R);\n        array<int, MAXK> right = query(o * 2 + 1, m + 1, r, L, R);\n        array<int, MAXK> result;\n        mergePre(left, right, result);\n        return result;\n    }\n};\n\nclass Solution {\npublic:\n    vector<int> resultArray(vector<int>& nums, int k, vector<vector<int>>& queries) {\n        int n = nums.size();\n        SegmentTree seg(nums, k);\n        vector<int> ans;\n\n        for (auto& q : queries) {\n            int index = q[0], value = q[1], start = q[2], x = q[3];\n            seg.update(1, 0, n - 1, index, value);\n            auto pre = seg.query(1, 0, n - 1, start, n - 1);\n            ans.push_back(pre[x]);\n        }\n        return ans;\n    }\n};",
+          "runtime": "219 ms",
+          "memory": "272.9 MB",
+          "status": "Accepted",
+          "timestamp": 1790100686,
+          "note": "",
+          "id": 2150099738
+        }
+      ],
+      "questionId": "3840",
+      "difficulty": "Hard",
+      "paidOnly": false,
+      "tags": [
+        {
+          "name": "Array",
+          "slug": "array"
+        },
+        {
+          "name": "Math",
+          "slug": "math"
+        },
+        {
+          "name": "Segment Tree",
+          "slug": "segment-tree"
+        }
+      ],
+      "likes": 30,
+      "dislikes": 9,
+      "acceptanceRate": "30.0%",
+      "content": "<p>You are given an array of <strong>positive</strong> integers <code>nums</code> and a <strong>positive</strong> integer <code>k</code>. You are also given a 2D array <code>queries</code>, where <code>queries[i] = [index<sub>i</sub>, value<sub>i</sub>, start<sub>i</sub>, x<sub>i</sub>]</code>.</p>\n\n<p>You are allowed to perform an operation <strong>once</strong> on <code>nums</code>, where you can remove any <strong>suffix</strong> from <code>nums</code> such that <code>nums</code> remains <strong>non-empty</strong>.</p>\n\n<p>The <strong>x-value</strong> of <code>nums</code> <strong>for a given</strong> <code>x</code> is defined as the number of ways to perform this operation so that the <strong>product</strong> of the remaining elements leaves a <em>remainder</em> of <code>x</code> <strong>modulo</strong> <code>k</code>.</p>\n\n<p>For each query in <code>queries</code> you need to determine the <strong>x-value</strong> of <code>nums</code> for <code>x<sub>i</sub></code> after performing the following actions:</p>\n\n<ul>\n\t<li>Update <code>nums[index<sub>i</sub>]</code> to <code>value<sub>i</sub></code>. Only this step persists for the rest of the queries.</li>\n\t<li><strong>Remove</strong> the prefix <code>nums[0..(start<sub>i</sub> - 1)]</code> (where <code>nums[0..(-1)]</code> will be used to represent the <strong>empty</strong> prefix).</li>\n</ul>\n\n<p>Return an array <code>result</code> of size <code>queries.length</code> where <code>result[i]</code> is the answer for the <code>i<sup>th</sup></code> query.</p>\n\n<p>A <strong>prefix</strong> of an array is a <span data-keyword=\"subarray\">subarray</span> that starts from the beginning of the array and extends to any point within it.</p>\n\n<p>A <strong>suffix</strong> of an array is a <span data-keyword=\"subarray\">subarray</span> that starts at any point within the array and extends to the end of the array.</p>\n\n<p><strong>Note</strong> that the prefix and suffix to be chosen for the operation can be <strong>empty</strong>.</p>\n\n<p><strong>Note</strong> that x-value has a <em>different</em> definition in this version.</p>\n\n<p>&nbsp;</p>\n<p><strong class=\"example\">Example 1:</strong></p>\n\n<div class=\"example-block\">\n<p><strong>Input:</strong> <span class=\"example-io\">nums = [1,2,3,4,5], k = 3, queries = [[2,2,0,2],[3,3,3,0],[0,1,0,1]]</span></p>\n\n<p><strong>Output:</strong> <span class=\"example-io\">[2,2,2]</span></p>\n\n<p><strong>Explanation:</strong></p>\n\n<ul>\n\t<li>For query 0, <code>nums</code> becomes <code>[1, 2, 2, 4, 5]</code>, and the empty prefix <strong>must</strong> be removed. The possible operations are:\n\n\t<ul>\n\t\t<li>Remove the suffix <code>[2, 4, 5]</code>. <code>nums</code> becomes <code>[1, 2]</code>.</li>\n\t\t<li>Remove the empty suffix. <code>nums</code> becomes <code>[1, 2, 2, 4, 5]</code> with a product 80, which gives remainder 2 when divided by 3.</li>\n\t</ul>\n\t</li>\n\t<li>For query 1, <code>nums</code> becomes <code>[1, 2, 2, 3, 5]</code>, and the prefix <code>[1, 2, 2]</code> <strong>must</strong> be removed. The possible operations are:\n\t<ul>\n\t\t<li>Remove the empty suffix. <code>nums</code> becomes <code>[3, 5]</code>.</li>\n\t\t<li>Remove the suffix <code>[5]</code>. <code>nums</code> becomes <code>[3]</code>.</li>\n\t</ul>\n\t</li>\n\t<li>For query 2, <code>nums</code> becomes <code>[1, 2, 2, 3, 5]</code>, and the empty prefix <strong>must</strong> be removed. The possible operations are:\n\t<ul>\n\t\t<li>Remove the suffix <code>[2, 2, 3, 5]</code>. <code>nums</code> becomes <code>[1]</code>.</li>\n\t\t<li>Remove the suffix <code>[3, 5]</code>. <code>nums</code> becomes <code>[1, 2, 2]</code>.</li>\n\t</ul>\n\t</li>\n</ul>\n</div>\n\n<p><strong class=\"example\">Example 2:</strong></p>\n\n<div class=\"example-block\">\n<p><strong>Input:</strong> <span class=\"example-io\">nums = [1,2,4,8,16,32], k = 4, queries = [[0,2,0,2],[0,2,0,1]]</span></p>\n\n<p><strong>Output:</strong> <span class=\"example-io\">[1,0]</span></p>\n\n<p><strong>Explanation:</strong></p>\n\n<ul>\n\t<li>For query 0, <code>nums</code> becomes <code>[2, 2, 4, 8, 16, 32]</code>. The only possible operation is:\n\n\t<ul>\n\t\t<li>Remove the suffix <code>[2, 4, 8, 16, 32]</code>.</li>\n\t</ul>\n\t</li>\n\t<li>For query 1, <code>nums</code> becomes <code>[2, 2, 4, 8, 16, 32]</code>. There is no possible way to perform the operation.</li>\n</ul>\n</div>\n\n<p><strong class=\"example\">Example 3:</strong></p>\n\n<div class=\"example-block\">\n<p><strong>Input:</strong> <span class=\"example-io\">nums = [1,1,2,1,1], k = 2, queries = [[2,1,0,1]]</span></p>\n\n<p><strong>Output:</strong> <span class=\"example-io\">[5]</span></p>\n</div>\n\n<p>&nbsp;</p>\n<p><strong>Constraints:</strong></p>\n\n<ul>\n\t<li><code>1 &lt;= nums[i] &lt;= 10<sup>9</sup></code></li>\n\t<li><code>1 &lt;= nums.length &lt;= 10<sup>5</sup></code></li>\n\t<li><code>1 &lt;= k &lt;= 5</code></li>\n\t<li><code>1 &lt;= queries.length &lt;= 2 * 10<sup>4</sup></code></li>\n\t<li><code>queries[i] == [index<sub>i</sub>, value<sub>i</sub>, start<sub>i</sub>, x<sub>i</sub>]</code></li>\n\t<li><code>0 &lt;= index<sub>i</sub> &lt;= nums.length - 1</code></li>\n\t<li><code>1 &lt;= value<sub>i</sub> &lt;= 10<sup>9</sup></code></li>\n\t<li><code>0 &lt;= start<sub>i</sub> &lt;= nums.length - 1</code></li>\n\t<li><code>0 &lt;= x<sub>i</sub> &lt;= k - 1</code></li>\n</ul>\n",
+      "hints": [
+        "Use a segment tree to efficiently maintain and merge product prefix information for the array <code>nums</code>.",
+        "In each segment tree node, store a frequency count of prefix product remainders for every <code>x</code> in the range [0, k - 1].",
+        "For each query, update <code>nums[index]</code> to <code>value</code>, then merge the segments corresponding to <code>nums[start..n - 1]</code> to compute the <code>x-value</code> for <code>xi</code>."
+      ],
+      "similarQuestions": [
+        {
+          "title": "Longest Uploaded Prefix",
+          "titleSlug": "longest-uploaded-prefix",
+          "difficulty": "Medium"
+        },
+        {
+          "title": "Minimum Sum of Values by Dividing Array",
+          "titleSlug": "minimum-sum-of-values-by-dividing-array",
+          "difficulty": "Hard"
+        }
+      ],
+      "url": "https://leetcode.com/problems/find-x-value-of-array-ii/"
+    },
     {
       "title": "Partition Equal Subset Sum",
       "slug": "partition-equal-subset-sum",
@@ -1816,82 +2449,6 @@
       "url": "https://leetcode.com/problems/merge-two-sorted-lists/"
     },
     {
-      "title": "Valid Parentheses",
-      "slug": "valid-parentheses",
-      "qid": "20",
-      "files": [
-        {
-          "filename": "solution.cpp",
-          "language": "cpp",
-          "code": "class Solution {\npublic:\n    bool isValid(string s) {\n        if (s.length() % 2 != 0) return false;\n\n        vector<char> stack(s.length());\n        int head = 0;\n\n        for (char c : s) {\n            if (c == '(') {\n                stack[head++] = ')';\n            } else if (c == '{') {\n                stack[head++] = '}';\n            } else if (c == '[') {\n                stack[head++] = ']';\n            } else {\n                if (head == 0 || stack[--head] != c) {\n                    return false;\n                }\n            }\n        }\n\n        return head == 0;\n    }\n};",
-          "runtime": "0 ms",
-          "memory": "8.5 MB",
-          "status": "Accepted",
-          "timestamp": 1790880852,
-          "id": 2159547727
-        }
-      ],
-      "questionId": "20",
-      "difficulty": "Easy",
-      "paidOnly": false,
-      "tags": [
-        {
-          "name": "String",
-          "slug": "string"
-        },
-        {
-          "name": "Stack",
-          "slug": "stack"
-        },
-        {
-          "name": "Bracket Sequences",
-          "slug": "bracket-sequences"
-        }
-      ],
-      "likes": 28424,
-      "dislikes": 2026,
-      "acceptanceRate": "44.8%",
-      "content": "<p>Given a string <code>s</code> containing just the characters <code>&#39;(&#39;</code>, <code>&#39;)&#39;</code>, <code>&#39;{&#39;</code>, <code>&#39;}&#39;</code>, <code>&#39;[&#39;</code> and <code>&#39;]&#39;</code>, determine if the input string is valid.</p>\n\n<p>An input string is valid if:</p>\n\n<ol>\n\t<li>Open brackets must be closed by the same type of brackets.</li>\n\t<li>Open brackets must be closed in the correct order.</li>\n\t<li>Every close bracket has a corresponding open bracket of the same type.</li>\n</ol>\n\n<p>&nbsp;</p>\n<p><strong class=\"example\">Example 1:</strong></p>\n\n<div class=\"example-block\">\n<p><strong>Input:</strong> <span class=\"example-io\">s = &quot;()&quot;</span></p>\n\n<p><strong>Output:</strong> <span class=\"example-io\">true</span></p>\n</div>\n\n<p><strong class=\"example\">Example 2:</strong></p>\n\n<div class=\"example-block\">\n<p><strong>Input:</strong> <span class=\"example-io\">s = &quot;()[]{}&quot;</span></p>\n\n<p><strong>Output:</strong> <span class=\"example-io\">true</span></p>\n</div>\n\n<p><strong class=\"example\">Example 3:</strong></p>\n\n<div class=\"example-block\">\n<p><strong>Input:</strong> <span class=\"example-io\">s = &quot;(]&quot;</span></p>\n\n<p><strong>Output:</strong> <span class=\"example-io\">false</span></p>\n</div>\n\n<p><strong class=\"example\">Example 4:</strong></p>\n\n<div class=\"example-block\">\n<p><strong>Input:</strong> <span class=\"example-io\">s = &quot;([])&quot;</span></p>\n\n<p><strong>Output:</strong> <span class=\"example-io\">true</span></p>\n</div>\n\n<p><strong class=\"example\">Example 5:</strong></p>\n\n<div class=\"example-block\">\n<p><strong>Input:</strong> <span class=\"example-io\">s = &quot;([)]&quot;</span></p>\n\n<p><strong>Output:</strong> <span class=\"example-io\">false</span></p>\n</div>\n\n<p>&nbsp;</p>\n<p><strong>Constraints:</strong></p>\n\n<ul>\n\t<li><code>1 &lt;= s.length &lt;= 10<sup>4</sup></code></li>\n\t<li><code>s</code> consists of parentheses only <code>&#39;()[]{}&#39;</code>.</li>\n</ul>\n",
-      "hints": [
-        "Use a stack of characters.",
-        "When you encounter an opening bracket, push it to the top of the stack.",
-        "When you encounter a closing bracket, check if the top of the stack was the opening for it. If yes, pop it from the stack. Otherwise, return false."
-      ],
-      "similarQuestions": [
-        {
-          "title": "Generate Parentheses",
-          "titleSlug": "generate-parentheses",
-          "difficulty": "Medium"
-        },
-        {
-          "title": "Longest Valid Parentheses",
-          "titleSlug": "longest-valid-parentheses",
-          "difficulty": "Hard"
-        },
-        {
-          "title": "Remove Invalid Parentheses",
-          "titleSlug": "remove-invalid-parentheses",
-          "difficulty": "Hard"
-        },
-        {
-          "title": "Check If Word Is Valid After Substitutions",
-          "titleSlug": "check-if-word-is-valid-after-substitutions",
-          "difficulty": "Medium"
-        },
-        {
-          "title": "Check if a Parentheses String Can Be Valid",
-          "titleSlug": "check-if-a-parentheses-string-can-be-valid",
-          "difficulty": "Medium"
-        },
-        {
-          "title": "Move Pieces to Obtain a String",
-          "titleSlug": "move-pieces-to-obtain-a-string",
-          "difficulty": "Medium"
-        }
-      ],
-      "url": "https://leetcode.com/problems/valid-parentheses/"
-    },
-    {
       "title": "Scramble String",
       "slug": "scramble-string",
       "qid": "87",
@@ -2611,70 +3168,6 @@
       "url": "https://leetcode.com/problems/stone-game/"
     },
     {
-      "title": "Contains Duplicate III",
-      "slug": "contains-duplicate-iii",
-      "qid": "220",
-      "files": [
-        {
-          "filename": "solution.cpp",
-          "language": "cpp",
-          "code": "class Solution {\npublic:\n    bool containsNearbyAlmostDuplicate(vector<int>& nums, int indexDiff, int valueDiff) {\n        for( int i =0;i<nums.size();i++){\n            for( int j =i+1;abs(i-j)<=indexDiff;j++){\n                    if(abs(nums[i] - nums[j]) <= valueDiff) return true;\n            }\n        }\n        return false;\n    }\n};",
-          "runtime": "N/A",
-          "memory": "N/A",
-          "status": "Runtime Error",
-          "timestamp": 1783675362,
-          "note": "",
-          "id": 2062679736
-        }
-      ],
-      "questionId": "220",
-      "difficulty": "Hard",
-      "paidOnly": false,
-      "tags": [
-        {
-          "name": "Array",
-          "slug": "array"
-        },
-        {
-          "name": "Sliding Window",
-          "slug": "sliding-window"
-        },
-        {
-          "name": "Sorting",
-          "slug": "sorting"
-        },
-        {
-          "name": "Bucket Sort",
-          "slug": "bucket-sort"
-        },
-        {
-          "name": "Ordered Set",
-          "slug": "ordered-set"
-        }
-      ],
-      "likes": 1343,
-      "dislikes": 156,
-      "acceptanceRate": "25.1%",
-      "content": "<p>You are given an integer array <code>nums</code> and two integers <code>indexDiff</code> and <code>valueDiff</code>.</p>\n\n<p>Find a pair of indices <code>(i, j)</code> such that:</p>\n\n<ul>\n\t<li><code>i != j</code>,</li>\n\t<li><code>abs(i - j) &lt;= indexDiff</code>.</li>\n\t<li><code>abs(nums[i] - nums[j]) &lt;= valueDiff</code>, and</li>\n</ul>\n\n<p>Return <code>true</code><em> if such pair exists or </em><code>false</code><em> otherwise</em>.</p>\n\n<p>&nbsp;</p>\n<p><strong class=\"example\">Example 1:</strong></p>\n\n<pre>\n<strong>Input:</strong> nums = [1,2,3,1], indexDiff = 3, valueDiff = 0\n<strong>Output:</strong> true\n<strong>Explanation:</strong> We can choose (i, j) = (0, 3).\nWe satisfy the three conditions:\ni != j --&gt; 0 != 3\nabs(i - j) &lt;= indexDiff --&gt; abs(0 - 3) &lt;= 3\nabs(nums[i] - nums[j]) &lt;= valueDiff --&gt; abs(1 - 1) &lt;= 0\n</pre>\n\n<p><strong class=\"example\">Example 2:</strong></p>\n\n<pre>\n<strong>Input:</strong> nums = [1,5,9,1,5,9], indexDiff = 2, valueDiff = 3\n<strong>Output:</strong> false\n<strong>Explanation:</strong> After trying all the possible pairs (i, j), we cannot satisfy the three conditions, so we return false.\n</pre>\n\n<p>&nbsp;</p>\n<p><strong>Constraints:</strong></p>\n\n<ul>\n\t<li><code>2 &lt;= nums.length &lt;= 10<sup>5</sup></code></li>\n\t<li><code>-10<sup>9</sup> &lt;= nums[i] &lt;= 10<sup>9</sup></code></li>\n\t<li><code>1 &lt;= indexDiff &lt;= nums.length</code></li>\n\t<li><code>0 &lt;= valueDiff &lt;= 10<sup>9</sup></code></li>\n</ul>\n",
-      "hints": [
-        "Time complexity O(n logk)  - This will give an indication that sorting is involved for k elements.",
-        "Use already existing state to evaluate next state  -  Like, a set of k sorted numbers are only needed to be tracked. When we are processing the next number in array, then we can utilize the existing sorted state and it is not necessary to sort next overlapping set of k numbers again."
-      ],
-      "similarQuestions": [
-        {
-          "title": "Contains Duplicate",
-          "titleSlug": "contains-duplicate",
-          "difficulty": "Easy"
-        },
-        {
-          "title": "Contains Duplicate II",
-          "titleSlug": "contains-duplicate-ii",
-          "difficulty": "Easy"
-        }
-      ],
-      "url": "https://leetcode.com/problems/contains-duplicate-iii/"
-    },
-    {
       "title": "Nth Magical Number",
       "slug": "nth-magical-number",
       "qid": "910",
@@ -2782,40 +3275,6 @@
         }
       ],
       "url": "https://leetcode.com/problems/longest-common-prefix/"
-    },
-    {
-      "title": "Zigzag Conversion",
-      "slug": "zigzag-conversion",
-      "qid": "6",
-      "files": [
-        {
-          "filename": "solution.cpp",
-          "language": "cpp",
-          "code": "class Solution {\npublic:\n    string convert(string s, int k) {\n      int length  =  s.length() ;\n     string ans = \"\" ; \n     bool is = true ; \n     int curr_row = 0 ; \n     int curr_idx = 0 ; \n     int x = (k-1)+(k-2) ;\n     int y  = x ; \n\n     if (k == 1 || s.length()<=k)  return s ; \n\n\n     for (int i = 0 ; i < s.length() ; i ++ )   {    \n        ans += s[curr_idx] ; \n\n        if (curr_row > 0 && curr_row < k-1){\n            if (is){\n                curr_idx += y - 2 * curr_row + 1 ; \n            }\n            else {\n                curr_idx += 2*curr_row ; \n            }\n\n            is = !is ; \n        }\n\n        else {\n            curr_idx += (y+1) ;\n        }\n\n        if (curr_idx > length -1){\n            curr_row++ ; \n            curr_idx = curr_row ; \n            is = true ; \n        }\n     }\n        return ans; \n    }\n};",
-          "runtime": "0 ms",
-          "memory": "11.2 MB",
-          "status": "Accepted",
-          "timestamp": 1783585502,
-          "note": "",
-          "id": 2061472545
-        }
-      ],
-      "questionId": "6",
-      "difficulty": "Medium",
-      "paidOnly": false,
-      "tags": [
-        {
-          "name": "String",
-          "slug": "string"
-        }
-      ],
-      "likes": 9537,
-      "dislikes": 16025,
-      "acceptanceRate": "55.0%",
-      "content": "<p>The string <code>&quot;PAYPALISHIRING&quot;</code> is written in a zigzag pattern on a given number of rows like this: (you may want to display this pattern in a fixed font for better legibility)</p>\n\n<pre>\nP   A   H   N\nA P L S I I G\nY   I   R\n</pre>\n\n<p>And then read line by line: <code>&quot;PAHNAPLSIIGYIR&quot;</code></p>\n\n<p>Write the code that will take a string and make this conversion given a number of rows:</p>\n\n<pre>\nstring convert(string s, int numRows);\n</pre>\n\n<p>&nbsp;</p>\n<p><strong class=\"example\">Example 1:</strong></p>\n\n<pre>\n<strong>Input:</strong> s = &quot;PAYPALISHIRING&quot;, numRows = 3\n<strong>Output:</strong> &quot;PAHNAPLSIIGYIR&quot;\n</pre>\n\n<p><strong class=\"example\">Example 2:</strong></p>\n\n<pre>\n<strong>Input:</strong> s = &quot;PAYPALISHIRING&quot;, numRows = 4\n<strong>Output:</strong> &quot;PINALSIGYAHRPI&quot;\n<strong>Explanation:</strong>\nP     I    N\nA   L S  I G\nY A   H R\nP     I\n</pre>\n\n<p><strong class=\"example\">Example 3:</strong></p>\n\n<pre>\n<strong>Input:</strong> s = &quot;A&quot;, numRows = 1\n<strong>Output:</strong> &quot;A&quot;\n</pre>\n\n<p>&nbsp;</p>\n<p><strong>Constraints:</strong></p>\n\n<ul>\n\t<li><code>1 &lt;= s.length &lt;= 1000</code></li>\n\t<li><code>s</code> consists of English letters (lower-case and upper-case), <code>&#39;,&#39;</code> and <code>&#39;.&#39;</code>.</li>\n\t<li><code>1 &lt;= numRows &lt;= 1000</code></li>\n</ul>\n",
-      "hints": [],
-      "similarQuestions": [],
-      "url": "https://leetcode.com/problems/zigzag-conversion/"
     },
     {
       "title": "Palindrome Pairs",

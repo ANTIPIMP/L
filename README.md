@@ -2,10 +2,10 @@
 
 > Automatically synchronized using **LeetVault**
 
-[![Problems](https://img.shields.io/badge/Problems-68-blue)]()
-[![Easy](https://img.shields.io/badge/Easy-27-success)]()
-[![Medium](https://img.shields.io/badge/Medium-30-orange)]()
-[![Hard](https://img.shields.io/badge/Hard-11-red)]()
+[![Problems](https://img.shields.io/badge/Problems-75-blue)]()
+[![Easy](https://img.shields.io/badge/Easy-28-success)]()
+[![Medium](https://img.shields.io/badge/Medium-33-orange)]()
+[![Hard](https://img.shields.io/badge/Hard-14-red)]()
 [![Languages](https://img.shields.io/badge/Languages-25-blueviolet)]()
 
 ---
@@ -14,12 +14,12 @@
 
 | Metric | Count |
 |---------|------:|
-| Problems Solved | 68 |
-| Easy | 27 |
-| Medium | 30 |
-| Hard | 11 |
+| Problems Solved | 75 |
+| Easy | 28 |
+| Medium | 33 |
+| Hard | 14 |
 | Languages | Bash, C, C#, C++, Dart, Elixir, Erlang, Go, Java, JavaScript, Kotlin, MS SQL Server, MySQL, Oracle SQL, PHP, PostgreSQL, Python, Python3, Racket, Ruby, Rust, Scala, Swift, TypeScript, pythondata |
-| Last Sync | 02 Oct 2026 |
+| Last Sync | 18 Dec 2026 |
 
 ---
 
@@ -41,10 +41,15 @@
 
 ---
 
-## Array (24)
+## Array (28)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
+| 0220 | Contains Duplicate III | 🔴 Hard | [View](./0220-contains-duplicate-iii/) |
+| 2418 | Minimum Sum of Squared Difference | 🟡 Medium | [View](./2418-minimum-sum-of-squared-difference/) |
+| 0391 | Perfect Rectangle | 🔴 Hard | [View](./0391-perfect-rectangle/) |
+| 2301 | Count Array Pairs Divisible by K | 🔴 Hard | [View](./2301-count-array-pairs-divisible-by-k/) |
+| 3840 | Find X Value of Array II | 🔴 Hard | [View](./3840-find-x-value-of-array-ii/) |
 | 0416 | Partition Equal Subset Sum | 🟡 Medium | [View](./0416-partition-equal-subset-sum/) |
 | 0739 | Daily Temperatures | 🟡 Medium | [View](./0739-daily-temperatures/) |
 | 0740 | Delete and Earn | 🟡 Medium | [View](./0740-delete-and-earn/) |
@@ -61,7 +66,6 @@
 | 0026 | Remove Duplicates from Sorted Array | 🟢 Easy | [View](./0026-remove-duplicates-from-sorted-array/) |
 | 0001 | Two Sum | 🟢 Easy | [View](./0001-two-sum/) |
 | 0909 | Stone Game | 🟡 Medium | [View](./0909-stone-game/) |
-| 0220 | Contains Duplicate III | 🔴 Hard | [View](./0220-contains-duplicate-iii/) |
 | 0014 | Longest Common Prefix | 🟢 Easy | [View](./0014-longest-common-prefix/) |
 | 0336 | Palindrome Pairs | 🔴 Hard | [View](./0336-palindrome-pairs/) |
 | 0283 | Move Zeroes | 🟢 Easy | [View](./0283-move-zeroes/) |
@@ -89,10 +93,11 @@
 
 ---
 
-## Binary Search (5)
+## Binary Search (6)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
+| 2418 | Minimum Sum of Squared Difference | 🟡 Medium | [View](./2418-minimum-sum-of-squared-difference/) |
 | 0069 | Sqrt(x) | 🟢 Easy | [View](./0069-sqrtx/) |
 | 0035 | Search Insert Position | 🟢 Easy | [View](./0035-search-insert-position/) |
 | 0400 | Nth Digit | 🟡 Medium | [View](./0400-nth-digit/) |
@@ -118,12 +123,13 @@
 
 ---
 
-## Bracket Sequences (2)
+## Bracket Sequences (3)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
-| 0022 | Generate Parentheses | 🟡 Medium | [View](./0022-generate-parentheses/) |
+| 0957 | Minimum Add to Make Parentheses Valid | 🟡 Medium | [View](./0957-minimum-add-to-make-parentheses-valid/) |
 | 0020 | Valid Parentheses | 🟢 Easy | [View](./0020-valid-parentheses/) |
+| 0022 | Generate Parentheses | 🟡 Medium | [View](./0022-generate-parentheses/) |
 
 ---
 
@@ -141,21 +147,23 @@
 
 ---
 
-## Breadth-First Search (3)
+## Breadth-First Search (4)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
+| 2121 | Find if Path Exists in Graph | 🟢 Easy | [View](./2121-find-if-path-exists-in-graph/) |
 | 0100 | Same Tree | 🟢 Easy | [View](./0100-same-tree/) |
 | 0279 | Perfect Squares | 🟡 Medium | [View](./0279-perfect-squares/) |
 | 0787 | Sliding Puzzle | 🔴 Hard | [View](./0787-sliding-puzzle/) |
 
 ---
 
-## Bucket Sort (1)
+## Bucket Sort (2)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
 | 0220 | Contains Duplicate III | 🔴 Hard | [View](./0220-contains-duplicate-iii/) |
+| 0451 | Sort Characters By Frequency | 🟡 Medium | [View](./0451-sort-characters-by-frequency/) |
 
 ---
 
@@ -167,10 +175,12 @@
 
 ---
 
-## Counting (1)
+## Counting (3)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
+| 0451 | Sort Characters By Frequency | 🟡 Medium | [View](./0451-sort-characters-by-frequency/) |
+| 2301 | Count Array Pairs Divisible by K | 🔴 Hard | [View](./2301-count-array-pairs-divisible-by-k/) |
 | 1635 | Number of Good Pairs | 🟢 Easy | [View](./1635-number-of-good-pairs/) |
 
 ---
@@ -183,10 +193,11 @@
 
 ---
 
-## Depth-First Search (1)
+## Depth-First Search (2)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
+| 2121 | Find if Path Exists in Graph | 🟢 Easy | [View](./2121-find-if-path-exists-in-graph/) |
 | 0100 | Same Tree | 🟢 Easy | [View](./0100-same-tree/) |
 
 ---
@@ -234,10 +245,11 @@
 
 ---
 
-## Euclidean Algorithm (1)
+## Euclidean Algorithm (2)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
+| 2301 | Count Array Pairs Divisible by K | 🔴 Hard | [View](./2301-count-array-pairs-divisible-by-k/) |
 | 2609 | Distinct Prime Factors of Product of Array | 🟡 Medium | [View](./2609-distinct-prime-factors-of-product-of-array/) |
 
 ---
@@ -254,27 +266,39 @@
 
 ---
 
-## Geometry (2)
+## Geometry (3)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
+| 0391 | Perfect Rectangle | 🔴 Hard | [View](./0391-perfect-rectangle/) |
 | 0866 | Rectangle Overlap | 🟢 Easy | [View](./0866-rectangle-overlap/) |
 | 2575 | Minimum Cuts to Divide a Circle | 🟢 Easy | [View](./2575-minimum-cuts-to-divide-a-circle/) |
 
 ---
 
-## Greatest Common Divisor (1)
+## Graph Theory (1)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
+| 2121 | Find if Path Exists in Graph | 🟢 Easy | [View](./2121-find-if-path-exists-in-graph/) |
+
+---
+
+## Greatest Common Divisor (2)
+
+| # | Problem | Difficulty | Solution |
+|---|---------|------------|----------|
+| 2301 | Count Array Pairs Divisible by K | 🔴 Hard | [View](./2301-count-array-pairs-divisible-by-k/) |
 | 2609 | Distinct Prime Factors of Product of Array | 🟡 Medium | [View](./2609-distinct-prime-factors-of-product-of-array/) |
 
 ---
 
-## Greedy (1)
+## Greedy (3)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
+| 2418 | Minimum Sum of Squared Difference | 🟡 Medium | [View](./2418-minimum-sum-of-squared-difference/) |
+| 0957 | Minimum Add to Make Parentheses Valid | 🟡 Medium | [View](./0957-minimum-add-to-make-parentheses-valid/) |
 | 3275 | Minimum Number of Pushes to Type Word I | 🟢 Easy | [View](./3275-minimum-number-of-pushes-to-type-word-i/) |
 
 ---
@@ -287,10 +311,13 @@
 
 ---
 
-## Hash Table (9)
+## Hash Table (12)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
+| 0451 | Sort Characters By Frequency | 🟡 Medium | [View](./0451-sort-characters-by-frequency/) |
+| 0391 | Perfect Rectangle | 🔴 Hard | [View](./0391-perfect-rectangle/) |
+| 2301 | Count Array Pairs Divisible by K | 🔴 Hard | [View](./2301-count-array-pairs-divisible-by-k/) |
 | 0740 | Delete and Earn | 🟡 Medium | [View](./0740-delete-and-earn/) |
 | 3349 | Maximum Length Substring With Two Occurrences | 🟢 Easy | [View](./3349-maximum-length-substring-with-two-occurrences/) |
 | 1635 | Number of Good Pairs | 🟢 Easy | [View](./1635-number-of-good-pairs/) |
@@ -303,10 +330,12 @@
 
 ---
 
-## Heap (Priority Queue) (1)
+## Heap (Priority Queue) (3)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
+| 0451 | Sort Characters By Frequency | 🟡 Medium | [View](./0451-sort-characters-by-frequency/) |
+| 2418 | Minimum Sum of Squared Difference | 🟡 Medium | [View](./2418-minimum-sum-of-squared-difference/) |
 | 0023 | Merge k Sorted Lists | 🔴 Hard | [View](./0023-merge-k-sorted-lists/) |
 
 ---
@@ -376,10 +405,13 @@
 
 ---
 
-## Math (35)
+## Math (38)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
+| 0391 | Perfect Rectangle | 🔴 Hard | [View](./0391-perfect-rectangle/) |
+| 2301 | Count Array Pairs Divisible by K | 🔴 Hard | [View](./2301-count-array-pairs-divisible-by-k/) |
+| 3840 | Find X Value of Array II | 🔴 Hard | [View](./3840-find-x-value-of-array-ii/) |
 | 4258 | Construct Uniform Parity Array II | 🟡 Medium | [View](./4258-construct-uniform-parity-array-ii/) |
 | 4256 | Construct Uniform Parity Array I | 🟢 Easy | [View](./4256-construct-uniform-parity-array-i/) |
 | 0069 | Sqrt(x) | 🟢 Easy | [View](./0069-sqrtx/) |
@@ -477,10 +509,11 @@
 
 ---
 
-## Number Theory (4)
+## Number Theory (5)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
+| 2301 | Count Array Pairs Divisible by K | 🔴 Hard | [View](./2301-count-array-pairs-divisible-by-k/) |
 | 2609 | Distinct Prime Factors of Product of Array | 🟡 Medium | [View](./2609-distinct-prime-factors-of-product-of-array/) |
 | 4242 | Sum of GCD of Formed Pairs | 🟡 Medium | [View](./4242-sum-of-gcd-of-formed-pairs/) |
 | 2903 | Insert Greatest Common Divisors in Linked List | 🟡 Medium | [View](./2903-insert-greatest-common-divisors-in-linked-list/) |
@@ -540,6 +573,14 @@
 
 ---
 
+## Segment Tree (1)
+
+| # | Problem | Difficulty | Solution |
+|---|---------|------------|----------|
+| 3840 | Find X Value of Array II | 🔴 Hard | [View](./3840-find-x-value-of-array-ii/) |
+
+---
+
 ## Shell (1)
 
 | # | Problem | Difficulty | Solution |
@@ -569,20 +610,22 @@
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
+| 0220 | Contains Duplicate III | 🔴 Hard | [View](./0220-contains-duplicate-iii/) |
 | 3349 | Maximum Length Substring With Two Occurrences | 🟢 Easy | [View](./3349-maximum-length-substring-with-two-occurrences/) |
 | 0003 | Longest Substring Without Repeating Characters | 🟡 Medium | [View](./0003-longest-substring-without-repeating-characters/) |
-| 0220 | Contains Duplicate III | 🔴 Hard | [View](./0220-contains-duplicate-iii/) |
 | 1460 | Number of Substrings Containing All Three Characters | 🟡 Medium | [View](./1460-number-of-substrings-containing-all-three-characters/) |
 
 ---
 
-## Sorting (3)
+## Sorting (5)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
+| 0220 | Contains Duplicate III | 🔴 Hard | [View](./0220-contains-duplicate-iii/) |
+| 0451 | Sort Characters By Frequency | 🟡 Medium | [View](./0451-sort-characters-by-frequency/) |
+| 2418 | Minimum Sum of Squared Difference | 🟡 Medium | [View](./2418-minimum-sum-of-squared-difference/) |
 | 3236 | Smallest Missing Integer Greater Than Sequential Prefix Sum | 🟢 Easy | [View](./3236-smallest-missing-integer-greater-than-sequential-prefix-sum/) |
 | 4242 | Sum of GCD of Formed Pairs | 🟡 Medium | [View](./4242-sum-of-gcd-of-formed-pairs/) |
-| 0220 | Contains Duplicate III | 🔴 Hard | [View](./0220-contains-duplicate-iii/) |
 
 ---
 
@@ -594,36 +637,47 @@
 
 ---
 
-## Stack (5)
+## Stack (6)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
+| 0957 | Minimum Add to Make Parentheses Valid | 🟡 Medium | [View](./0957-minimum-add-to-make-parentheses-valid/) |
+| 0020 | Valid Parentheses | 🟢 Easy | [View](./0020-valid-parentheses/) |
 | 0739 | Daily Temperatures | 🟡 Medium | [View](./0739-daily-temperatures/) |
 | 0155 | Min Stack | 🟡 Medium | [View](./0155-min-stack/) |
-| 0020 | Valid Parentheses | 🟢 Easy | [View](./0020-valid-parentheses/) |
 | 0227 | Basic Calculator II | 🟡 Medium | [View](./0227-basic-calculator-ii/) |
 | 0224 | Basic Calculator | 🔴 Hard | [View](./0224-basic-calculator/) |
 
 ---
 
-## String (14)
+## String (16)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
+| 0006 | Zigzag Conversion | 🟡 Medium | [View](./0006-zigzag-conversion/) |
+| 0451 | Sort Characters By Frequency | 🟡 Medium | [View](./0451-sort-characters-by-frequency/) |
+| 0957 | Minimum Add to Make Parentheses Valid | 🟡 Medium | [View](./0957-minimum-add-to-make-parentheses-valid/) |
+| 0020 | Valid Parentheses | 🟢 Easy | [View](./0020-valid-parentheses/) |
 | 0008 | String to Integer (atoi) | 🟡 Medium | [View](./0008-string-to-integer-atoi/) |
 | 3349 | Maximum Length Substring With Two Occurrences | 🟢 Easy | [View](./3349-maximum-length-substring-with-two-occurrences/) |
 | 3275 | Minimum Number of Pushes to Type Word I | 🟢 Easy | [View](./3275-minimum-number-of-pushes-to-type-word-i/) |
 | 0005 | Longest Palindromic Substring | 🟡 Medium | [View](./0005-longest-palindromic-substring/) |
 | 0022 | Generate Parentheses | 🟡 Medium | [View](./0022-generate-parentheses/) |
-| 0020 | Valid Parentheses | 🟢 Easy | [View](./0020-valid-parentheses/) |
 | 0087 | Scramble String | 🔴 Hard | [View](./0087-scramble-string/) |
 | 0003 | Longest Substring Without Repeating Characters | 🟡 Medium | [View](./0003-longest-substring-without-repeating-characters/) |
 | 0014 | Longest Common Prefix | 🟢 Easy | [View](./0014-longest-common-prefix/) |
-| 0006 | Zigzag Conversion | 🟡 Medium | [View](./0006-zigzag-conversion/) |
 | 0336 | Palindrome Pairs | 🔴 Hard | [View](./0336-palindrome-pairs/) |
 | 0227 | Basic Calculator II | 🟡 Medium | [View](./0227-basic-calculator-ii/) |
 | 0224 | Basic Calculator | 🔴 Hard | [View](./0224-basic-calculator/) |
 | 1460 | Number of Substrings Containing All Three Characters | 🟡 Medium | [View](./1460-number-of-substrings-containing-all-three-characters/) |
+
+---
+
+## Sweep Line (1)
+
+| # | Problem | Difficulty | Solution |
+|---|---------|------------|----------|
+| 0391 | Perfect Rectangle | 🔴 Hard | [View](./0391-perfect-rectangle/) |
 
 ---
 
@@ -666,6 +720,14 @@
 
 ---
 
+## Union-Find (1)
+
+| # | Problem | Difficulty | Solution |
+|---|---------|------------|----------|
+| 2121 | Find if Path Exists in Graph | 🟢 Easy | [View](./2121-find-if-path-exists-in-graph/) |
+
+---
+
 ## Zero-Sum Game (3)
 
 | # | Problem | Difficulty | Solution |
@@ -680,16 +742,16 @@
 
 | Date | Problem | Difficulty | Language |
 |------|----------|------------|----------|
+| 12 Oct 2026 | Contains Duplicate III | 🔴 Hard | C++ |
+| 12 Oct 2026 | Sort Characters By Frequency | 🟡 Medium | C++ |
+| 11 Oct 2026 | Minimum Sum of Squared Difference | 🟡 Medium | C++ |
+| 08 Oct 2026 | Perfect Rectangle | 🔴 Hard | C++ |
+| 08 Oct 2026 | Count Array Pairs Divisible by K | 🔴 Hard | C++ |
+| 08 Oct 2026 | Find if Path Exists in Graph | 🟢 Easy | C++ |
+| 06 Oct 2026 | Minimum Add to Make Parentheses Valid | 🟡 Medium | C++ |
 | 02 Oct 2026 | Valid Parentheses | 🟢 Easy | C++ |
+| 22 Sep 2026 | Find X Value of Array II | 🔴 Hard | C++ |
 | 17 Sep 2026 | Partition Equal Subset Sum | 🟡 Medium | C++ |
-| 16 Sep 2026 | Daily Temperatures | 🟡 Medium | C++ |
-| 16 Sep 2026 | Delete and Earn | 🟡 Medium | C++ |
-| 16 Sep 2026 | String to Integer (atoi) | 🟡 Medium | C++ |
-| 16 Sep 2026 | Construct Uniform Parity Array II | 🟡 Medium | C++ |
-| 16 Sep 2026 | Construct Uniform Parity Array I | 🟢 Easy | C |
-| 16 Sep 2026 | Sqrt(x) | 🟢 Easy | C++ |
-| 16 Sep 2026 | Rectangle Overlap | 🟢 Easy | Elixir |
-| 16 Sep 2026 | Count Commas in Range | 🟢 Easy | C# |
 
 ---
 

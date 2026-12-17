@@ -5,11 +5,11 @@
 | Difficulty | 🔴 Hard |
 | Acceptance Rate | 25.1% |
 | Language | C++ |
-| Status | ❌ Runtime Error |
+| Status | ❌ Time Limit Exceeded |
 | Runtime | N/A |
 | Memory | N/A |
-| Submission ID | 2062679736 |
-| Solved On | 10 Jul 2026 |
+| Submission ID | 2170185395 |
+| Solved On | 12 Oct 2026 |
 
 ---
 
