@@ -2,9 +2,9 @@
 
 > Automatically synchronized using **LeetVault**
 
-[![Problems](https://img.shields.io/badge/Problems-75-blue)]()
+[![Problems](https://img.shields.io/badge/Problems-76-blue)]()
 [![Easy](https://img.shields.io/badge/Easy-28-success)]()
-[![Medium](https://img.shields.io/badge/Medium-33-orange)]()
+[![Medium](https://img.shields.io/badge/Medium-34-orange)]()
 [![Hard](https://img.shields.io/badge/Hard-14-red)]()
 [![Languages](https://img.shields.io/badge/Languages-25-blueviolet)]()
 
@@ -14,9 +14,9 @@
 
 | Metric | Count |
 |---------|------:|
-| Problems Solved | 75 |
+| Problems Solved | 76 |
 | Easy | 28 |
-| Medium | 33 |
+| Medium | 34 |
 | Hard | 14 |
 | Languages | Bash, C, C#, C++, Dart, Elixir, Erlang, Go, Java, JavaScript, Kotlin, MS SQL Server, MySQL, Oracle SQL, PHP, PostgreSQL, Python, Python3, Racket, Ruby, Rust, Scala, Swift, TypeScript, pythondata |
 | Last Sync | 18 Dec 2026 |
@@ -41,7 +41,7 @@
 
 ---
 
-## Array (28)
+## Array (29)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
@@ -73,6 +73,7 @@
 | 0787 | Sliding Puzzle | 🔴 Hard | [View](./0787-sliding-puzzle/) |
 | 0828 | Chalkboard XOR Game | 🔴 Hard | [View](./0828-chalkboard-xor-game/) |
 | 1627 | Last Moment Before All Ants Fall Out of a Plank | 🟡 Medium | [View](./1627-last-moment-before-all-ants-fall-out-of-a-plank/) |
+| 4230 | Longest Arithmetic Sequence After Changing At Most One Element | 🟡 Medium | [View](./4230-longest-arithmetic-sequence-after-changing-at-most-one-element/) |
 
 ---
 
@@ -237,11 +238,12 @@
 
 ---
 
-## Enumeration (1)
+## Enumeration (2)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
 | 3820 | Number of Unique XOR Triplets II | 🟡 Medium | [View](./3820-number-of-unique-xor-triplets-ii/) |
+| 4230 | Longest Arithmetic Sequence After Changing At Most One Element | 🟡 Medium | [View](./4230-longest-arithmetic-sequence-after-changing-at-most-one-element/) |
 
 ---
 
@@ -742,6 +744,7 @@
 
 | Date | Problem | Difficulty | Language |
 |------|----------|------------|----------|
+| 18 Dec 2026 | Longest Arithmetic Sequence After Changing At Most One Element | 🟡 Medium | C++ |
 | 12 Oct 2026 | Contains Duplicate III | 🔴 Hard | C++ |
 | 12 Oct 2026 | Sort Characters By Frequency | 🟡 Medium | C++ |
 | 11 Oct 2026 | Minimum Sum of Squared Difference | 🟡 Medium | C++ |
@@ -751,7 +754,6 @@
 | 06 Oct 2026 | Minimum Add to Make Parentheses Valid | 🟡 Medium | C++ |
 | 02 Oct 2026 | Valid Parentheses | 🟢 Easy | C++ |
 | 22 Sep 2026 | Find X Value of Array II | 🔴 Hard | C++ |
-| 17 Sep 2026 | Partition Equal Subset Sum | 🟡 Medium | C++ |
 
 ---
 
