@@ -2,9 +2,9 @@
 
 > Automatically synchronized using **LeetVault**
 
-[![Problems](https://img.shields.io/badge/Problems-76-blue)]()
+[![Problems](https://img.shields.io/badge/Problems-77-blue)]()
 [![Easy](https://img.shields.io/badge/Easy-28-success)]()
-[![Medium](https://img.shields.io/badge/Medium-34-orange)]()
+[![Medium](https://img.shields.io/badge/Medium-35-orange)]()
 [![Hard](https://img.shields.io/badge/Hard-14-red)]()
 [![Languages](https://img.shields.io/badge/Languages-25-blueviolet)]()
 
@@ -14,12 +14,12 @@
 
 | Metric | Count |
 |---------|------:|
-| Problems Solved | 76 |
+| Problems Solved | 77 |
 | Easy | 28 |
-| Medium | 34 |
+| Medium | 35 |
 | Hard | 14 |
 | Languages | Bash, C, C#, C++, Dart, Elixir, Erlang, Go, Java, JavaScript, Kotlin, MS SQL Server, MySQL, Oracle SQL, PHP, PostgreSQL, Python, Python3, Racket, Ruby, Rust, Scala, Swift, TypeScript, pythondata |
-| Last Sync | 18 Dec 2026 |
+| Last Sync | 19 Dec 2026 |
 
 ---
 
@@ -407,7 +407,7 @@
 
 ---
 
-## Math (38)
+## Math (39)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
@@ -449,6 +449,7 @@
 | 1086 | Divisor Game | 🟢 Easy | [View](./1086-divisor-game/) |
 | 1362 | Airplane Seat Assignment Probability | 🟡 Medium | [View](./1362-airplane-seat-assignment-probability/) |
 | 2481 | Strictly Palindromic Number | 🟡 Medium | [View](./2481-strictly-palindromic-number/) |
+| 0043 | Multiply Strings | 🟡 Medium | [View](./0043-multiply-strings/) |
 
 ---
 
@@ -599,12 +600,13 @@
 
 ---
 
-## Simulation (2)
+## Simulation (3)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
 | 4242 | Sum of GCD of Formed Pairs | 🟡 Medium | [View](./4242-sum-of-gcd-of-formed-pairs/) |
 | 1627 | Last Moment Before All Ants Fall Out of a Plank | 🟡 Medium | [View](./1627-last-moment-before-all-ants-fall-out-of-a-plank/) |
+| 0043 | Multiply Strings | 🟡 Medium | [View](./0043-multiply-strings/) |
 
 ---
 
@@ -652,7 +654,7 @@
 
 ---
 
-## String (16)
+## String (17)
 
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
@@ -672,6 +674,7 @@
 | 0227 | Basic Calculator II | 🟡 Medium | [View](./0227-basic-calculator-ii/) |
 | 0224 | Basic Calculator | 🔴 Hard | [View](./0224-basic-calculator/) |
 | 1460 | Number of Substrings Containing All Three Characters | 🟡 Medium | [View](./1460-number-of-substrings-containing-all-three-characters/) |
+| 0043 | Multiply Strings | 🟡 Medium | [View](./0043-multiply-strings/) |
 
 ---
 
@@ -744,6 +747,7 @@
 
 | Date | Problem | Difficulty | Language |
 |------|----------|------------|----------|
+| 19 Dec 2026 | Multiply Strings | 🟡 Medium | C++ |
 | 18 Dec 2026 | Longest Arithmetic Sequence After Changing At Most One Element | 🟡 Medium | C++ |
 | 12 Oct 2026 | Contains Duplicate III | 🔴 Hard | C++ |
 | 12 Oct 2026 | Sort Characters By Frequency | 🟡 Medium | C++ |
@@ -753,7 +757,6 @@
 | 08 Oct 2026 | Find if Path Exists in Graph | 🟢 Easy | C++ |
 | 06 Oct 2026 | Minimum Add to Make Parentheses Valid | 🟡 Medium | C++ |
 | 02 Oct 2026 | Valid Parentheses | 🟢 Easy | C++ |
-| 22 Sep 2026 | Find X Value of Array II | 🔴 Hard | C++ |
 
 ---
 

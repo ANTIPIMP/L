@@ -1,8 +1,8 @@
 {
   "stats": {
-    "total": 76,
+    "total": 77,
     "easy": 28,
-    "medium": 34,
+    "medium": 35,
     "hard": 14,
     "languages": [
       "Bash",
@@ -31,7 +31,7 @@
       "TypeScript",
       "pythondata"
     ],
-    "lastSync": "18 Dec 2026"
+    "lastSync": "19 Dec 2026"
   },
   "problems": [
     {
@@ -4837,6 +4837,73 @@
       ],
       "similarQuestions": [],
       "url": "https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/"
+    },
+    {
+      "title": "Multiply Strings",
+      "slug": "multiply-strings",
+      "qid": "43",
+      "difficulty": "Medium",
+      "tags": [
+        {
+          "name": "Math",
+          "slug": "math"
+        },
+        {
+          "name": "String",
+          "slug": "string"
+        },
+        {
+          "name": "Simulation",
+          "slug": "simulation"
+        }
+      ],
+      "files": [
+        {
+          "filename": "solution.cpp",
+          "language": "cpp",
+          "code": "class Solution {\npublic:\n    string multiply(string num1, string num2) {\n        if (num1 == \"0\" || num2 == \"0\") return \"0\";\n        int n1 = num1.size(), n2 = num2.size();\n        vector<int> res(n1 + n2, 0);\n        for (int i = n1 - 1; i >= 0; i--) {\n            for (int j = n2 - 1; j >= 0; j--) {\n                int mul = (num1[i] - '0') * (num2[j] - '0');\n                int sum = mul + res[i + j + 1];\n                res[i + j + 1] = sum % 10;\n                res[i + j] += sum / 10;\n            }\n        }\n        string result = \"\";\n        for (int num : res) {\n            if (!(result.empty() && num == 0)) result += to_string(num);\n        }\n        return result.empty() ? \"0\" : result;\n    }\n};",
+          "runtime": "4 ms",
+          "memory": "10.6 MB",
+          "status": "Accepted",
+          "timestamp": 1797689208,
+          "id": 2220510648
+        }
+      ],
+      "questionId": "43",
+      "paidOnly": false,
+      "likes": 7835,
+      "dislikes": 3709,
+      "acceptanceRate": "44.7%",
+      "content": "<p>Given two non-negative integers <code>num1</code> and <code>num2</code> represented as strings, return the product of <code>num1</code> and <code>num2</code>, also represented as a string.</p>\n\n<p><strong>Note:</strong>&nbsp;You must not use any built-in BigInteger library or convert the inputs to integer directly.</p>\n\n<p>&nbsp;</p>\n<p><strong class=\"example\">Example 1:</strong></p>\n<pre><strong>Input:</strong> num1 = \"2\", num2 = \"3\"\n<strong>Output:</strong> \"6\"\n</pre><p><strong class=\"example\">Example 2:</strong></p>\n<pre><strong>Input:</strong> num1 = \"123\", num2 = \"456\"\n<strong>Output:</strong> \"56088\"\n</pre>\n<p>&nbsp;</p>\n<p><strong>Constraints:</strong></p>\n\n<ul>\n\t<li><code>1 &lt;= num1.length, num2.length &lt;= 200</code></li>\n\t<li><code>num1</code> and <code>num2</code> consist of digits only.</li>\n\t<li>Both <code>num1</code> and <code>num2</code>&nbsp;do not contain any leading zero, except the number <code>0</code> itself.</li>\n</ul>\n",
+      "hints": [],
+      "similarQuestions": [
+        {
+          "title": "Add Two Numbers",
+          "titleSlug": "add-two-numbers",
+          "difficulty": "Medium"
+        },
+        {
+          "title": "Plus One",
+          "titleSlug": "plus-one",
+          "difficulty": "Easy"
+        },
+        {
+          "title": "Add Binary",
+          "titleSlug": "add-binary",
+          "difficulty": "Easy"
+        },
+        {
+          "title": "Add Strings",
+          "titleSlug": "add-strings",
+          "difficulty": "Easy"
+        },
+        {
+          "title": "Apply Discount to Prices",
+          "titleSlug": "apply-discount-to-prices",
+          "difficulty": "Medium"
+        }
+      ],
+      "url": "https://leetcode.com/problems/multiply-strings/"
     }
   ]
 }
